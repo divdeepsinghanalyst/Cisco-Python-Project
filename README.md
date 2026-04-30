@@ -1,144 +1,24 @@
- #PROJECT  Tic-Tac-Toe
-#Scenario
-Your task is to write a simple program which pretends to play tic-tac-toe with the user. To make it all easier for you, we've decided to simplify the game. Here are our assumptions:
+# Python Tic-Tac-Toe
 
-the computer (i.e., your program) should play the game using 'X's;
-the user (e.g., you) should play the game using 'O's;
-the first move belongs to the computer − it always puts its first 'X' in the middle of the board;
-all the squares are numbered row by row starting with 1 (see the example session below for reference)
-the user inputs their move by entering the number of the square they choose − the number must be valid, i.e., it must be an integer, it must be greater than 0 and less than 10, and it cannot point to a field which is already occupied;
-the program checks if the game is over − there are four possible verdicts: the game should continue, the game ends with a tie, you win, or the computer wins;
-the computer responds with its move and the check is repeated;
-don't implement any form of artificial intelligence − a random field choice made by the computer is good enough for the game.
-The example session with the program may look as follows:
+A simple, console-based Tic-Tac-Toe game built in Python. This project was created to demonstrate fundamental Python programming concepts including lists, loops, exception handling, and basic game logic.
 
-+-------+-------+-------+
-|       |       |       |
-|   1   |   2   |   3   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   4   |   X   |   6   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   7   |   8   |   9   |
-|       |       |       |
-+-------+-------+-------+
-Enter your move: 1
-+-------+-------+-------+
-|       |       |       |
-|   O   |   2   |   3   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   4   |   X   |   6   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   7   |   8   |   9   |
-|       |       |       |
-+-------+-------+-------+
-+-------+-------+-------+
-|       |       |       |
-|   O   |   X   |   3   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   4   |   X   |   6   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   7   |   8   |   9   |
-|       |       |       |
-+-------+-------+-------+
-Enter your move: 8
-+-------+-------+-------+
-|       |       |       |
-|   O   |   X   |   3   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   4   |   X   |   6   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   7   |   O   |   9   |
-|       |       |       |
-+-------+-------+-------+
-+-------+-------+-------+
-|       |       |       |
-|   O   |   X   |   3   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   4   |   X   |   X   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   7   |   O   |   9   |
-|       |       |       |
-+-------+-------+-------+
-Enter your move: 4
-+-------+-------+-------+
-|       |       |       |
-|   O   |   X   |   3   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   O   |   X   |   X   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   7   |   O   |   9   |
-|       |       |       |
-+-------+-------+-------+
-+-------+-------+-------+
-|       |       |       |
-|   O   |   X   |   X   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   O   |   X   |   X   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   7   |   O   |   9   |
-|       |       |       |
-+-------+-------+-------+
-Enter your move: 7
-+-------+-------+-------+
-|       |       |       |
-|   O   |   X   |   X   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   O   |   X   |   X   |
-|       |       |       |
-+-------+-------+-------+
-|       |       |       |
-|   O   |   O   |   9   |
-|       |       |       |
-+-------+-------+-------+
-You won!
+## 📝 Game Rules & Assumptions
 
-#Requirements
-Implement the following features:
+This version of Tic-Tac-Toe follows a specific set of simplified rules:
 
-the board should be stored as a three-element list, while each element is another three-element list (the inner lists represent rows) so that all of the squares may be accessed using the following syntax:
+*   **The Players:** The computer plays using `X`s, and the user (you) plays using `O`s.
+*   **The First Move:** The computer always gets the first move and will automatically place its `X` in the middle of the board (square 5).
+*   **The Board:** The board is a 3x3 grid numbered sequentially from `1` to `9`, row by row. 
+*   **Making a Move:** The user inputs their move by entering the number of the available square they wish to claim.
+*   **The AI:** The computer does not use complex artificial intelligence. It simply chooses a random available square for its subsequent moves.
+*   **Game Over:** The game ends when there is a winner (three in a row horizontally, vertically, or diagonally) or when all squares are filled, resulting in a tie.
 
-board[row][column]
- 
- each of the inner list's elements can contain 'O', 'X', or a digit representing the square's number (such a square is considered free)
-the board's appearance should be exactly the same as the one presented in the example.
-implement the functions defined for you in the editor.
+## 🚀 How to Run
 
-Drawing a random integer number can be done by utilizing a Python function called randrange(). The example program below shows how to use it (the program prints ten random numbers from 0 to 8).
+### Prerequisites
+You will need **Python 3.x** installed on your system. No external libraries or dependencies are required as the game only uses Python's built-in `random` module.
 
-Note: the from-import instruction provides access to the randrange function defined within an external Python module callled random.
-
-from random import randrange
- 
-for i in range(10):
-    print(randrange(8))
- 
+### Execution
+1. Clone this repository to your local machine:
+   ```bash
+   git clone 
